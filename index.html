@@ -1,0 +1,579 @@
+import React, { useState } from 'react';
+
+// Main App component
+const App = () => {
+  // State to manage the user's notes and selections for each layer
+  const [notes, setNotes] = useState({
+    layer1: {
+      channels: {
+        'Phone': false,
+        'Email': false,
+        'WhatsApp': false,
+        'Social Media': false,
+        'Website Chat': false,
+        'Custom Platforms': false,
+      },
+      otherNotes: '',
+      socialMediaSpecify: '',
+      customPlatformsSpecify: '',
+    },
+    layer2: {
+      crm: {
+        'Salesforce': false,
+        'HubSpot': false,
+        'Gorgias': false,
+        'Kapture': false,
+        'Other': false,
+      },
+      otherCrmSpecify: '',
+      routingMethod: '',
+      sentimentMethod: '',
+      otherNotes: '',
+    },
+    layer3: {
+      oms: {
+        'Shopify': false,
+        'EasyEcom': false,
+        'Vinculum': false,
+        'Unicommerce': false,
+        'Custom ERP': false,
+        'Other': false,
+      },
+      omsSpecify: '',
+      paymentGateway: {
+        'Razorpay': false,
+        'Stripe': false,
+        'PayU': false,
+        'CCAvenue': false,
+        'Other': false,
+      },
+      paymentGatewaySpecify: '',
+      shippingProvider: {
+        'Shiprocket': false,
+        'ClickPost': false,
+        'NimbusPost': false,
+        'Delhivery': false,
+        'Other': false,
+      },
+      shippingProviderSpecify: '',
+      returnTool: {
+        'Return Prime': false,
+        'AfterShip Returns': false,
+        'RazorpayX': false,
+        'Other': false,
+      },
+      returnToolSpecify: '',
+      otherNotes: '',
+    },
+    layer4: {
+      automation: {
+        'AI Chatbot': false,
+        'Workflow Automation': false,
+      },
+      automationSpecify: {
+        'AI Chatbot': '',
+        'Workflow Automation': '',
+      },
+      analytics: {
+        'Power BI': false,
+        'Zoho Analytics': false,
+        'Tableau': false,
+        'Google Sheets': false,
+        'Other': false,
+      },
+      analyticsSpecify: '',
+      slaManagement: '',
+      otherNotes: '',
+    },
+  });
+
+  // Function to handle changes in the notes state
+  const handleNotesChange = (layer, section, key, value) => {
+    setNotes(prevNotes => ({
+      ...prevNotes,
+      [layer]: {
+        ...prevNotes[layer],
+        [section]: section.includes('Specify') || section.includes('Method') || section.includes('Management') || section.includes('otherNotes')
+          ? value
+          : { ...prevNotes[layer][section], [key]: value },
+      },
+    }));
+  };
+
+  // Layer component for reusability
+  const Layer = ({ title, intro, features, impact, whyItMatters, notesContent, layerId, layerNumber }) => {
+    return (
+      <div className="bg-white p-8 md:p-12 rounded-lg shadow-xl border border-gray-200">
+        <h2 className="text-3xl font-bold text-indigo-700 mb-6 border-b-2 border-indigo-200 pb-2">
+          {layerNumber}. {title}
+        </h2>
+        <div className="md:flex md:space-x-8 lg:space-x-12">
+          {/* Presentation content */}
+          <div className="md:w-2/3">
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed">{intro}</p>
+            <div className="mb-6">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">Key Features/Capabilities:</h3>
+              <ul className="list-disc list-inside space-y-2 text-gray-600">
+                {features.map((item, index) => (
+                  <li key={index} className="pl-4">{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="mb-6">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">Real-World Impact:</h3>
+              <p className="text-gray-600 leading-relaxed pl-4">{impact}</p>
+            </div>
+            <div className="mb-6">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">Why it Matters:</h3>
+              <ul className="list-disc list-inside space-y-2 text-gray-600">
+                {whyItMatters.map((item, index) => (
+                  <li key={index} className="pl-4">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Notes section */}
+          <div className="md:w-1/3 mt-8 md:mt-0 bg-gray-50 p-6 rounded-lg border-l-4 border-indigo-400">
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Web App Notes Section for {title}</h3>
+            {notesContent(layerId)}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="bg-gray-100 min-h-screen font-inter p-4 md:p-8 lg:p-12">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        .font-inter { font-family: 'Inter', sans-serif; }
+      `}</style>
+      <header className="text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+          ThinkOwl: Revolutionizing Customer Experience in D2C Retail
+        </h1>
+        <p className="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+          Hello, and welcome! Today, we're going to explore ThinkOwl's 4-Layer Architecture and how it can transform your customer support operations, specifically tailored for D2C retail businesses.
+        </p>
+      </header>
+
+      <main className="space-y-12">
+        {/* Layer 1 */}
+        <Layer
+          layerNumber="1"
+          layerId="layer1"
+          title="Omni-Channel Engagement"
+          intro="This layer is all about bringing every customer interaction into a single, unified inbox. ThinkOwl connects various communication channels, ensuring no message is missed and your team has a complete view of every customer's journey."
+          features={[
+            "Unified Inbox: Consolidates interactions from all channels into one place.",
+            "Supported Channels: Phone, Email, WhatsApp, Social Media, Website, and Custom Channels (like in-app notifications)."
+          ]}
+          impact="Customers reach out through diverse platforms – Instagram DMs, WhatsApp, support tickets from your website. ThinkOwl centralizes these touchpoints, eliminating the need for your agents to juggle multiple tabs or applications."
+          whyItMatters={[
+            "No missed messages.",
+            "Consistent customer experience across all channels.",
+            "Improved first-call/email resolution rates.",
+            "Effortlessly boosts CSAT (Customer Satisfaction) and NPS (Net Promoter Score)."
+          ]}
+          notesContent={() => (
+            <>
+              <h4 className="text-md font-semibold text-gray-700 mb-2">Customer's Current Communication Channels:</h4>
+              <div className="space-y-2 mb-4">
+                {Object.keys(notes.layer1.channels).map(channel => (
+                  <div key={channel} className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id={`channel-${channel}`}
+                      checked={notes.layer1.channels[channel]}
+                      onChange={(e) => handleNotesChange('layer1', 'channels', channel, e.target.checked)}
+                      className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                    />
+                    <label htmlFor={`channel-${channel}`} className="ml-2 text-sm text-gray-700">{channel}</label>
+                  </div>
+                ))}
+              </div>
+              {(notes.layer1.channels['Social Media'] || notes.layer1.channels['Custom Platforms']) && (
+                  <div className="mt-2 space-y-2">
+                    {notes.layer1.channels['Social Media'] && (
+                      <div>
+                        <label htmlFor="social-media-specify" className="block text-sm font-medium text-gray-700">Specify Social Media:</label>
+                        <input
+                          type="text"
+                          id="social-media-specify"
+                          value={notes.layer1.socialMediaSpecify}
+                          onChange={(e) => handleNotesChange('layer1', 'socialMediaSpecify', null, e.target.value)}
+                          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                        />
+                      </div>
+                    )}
+                    {notes.layer1.channels['Custom Platforms'] && (
+                      <div>
+                        <label htmlFor="custom-platforms-specify" className="block text-sm font-medium text-gray-700">Specify Custom Platforms:</label>
+                        <input
+                          type="text"
+                          id="custom-platforms-specify"
+                          value={notes.layer1.customPlatformsSpecify}
+                          onChange={(e) => handleNotesChange('layer1', 'customPlatformsSpecify', null, e.target.value)}
+                          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Other Notes:</h4>
+              <textarea
+                value={notes.layer1.otherNotes}
+                onChange={(e) => handleNotesChange('layer1', 'otherNotes', null, e.target.value)}
+                className="w-full h-24 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'Customer primarily uses WhatsApp for support queries.'"
+              ></textarea>
+            </>
+          )}
+        />
+
+        {/* Layer 2 */}
+        <Layer
+          layerNumber="2"
+          layerId="layer2"
+          title="Intelligence Layer"
+          intro="The Intelligence Layer is where ThinkOwl analyzes customer interactions to provide a 360-degree view of your customers and automates crucial support processes."
+          features={[
+            "Unified Customer Profile: Creates a comprehensive profile by combining CRM data with past interactions.",
+            "Rules & Triggers: Automates actions like auto-routing tickets to the correct department/team and setting first-response timers and priorities.",
+            "Sentiment Analysis: Detects urgency or dissatisfaction in customer communications and flags high-risk tickets."
+          ]}
+          impact="Every customer interaction contributes to a complete customer profile, including what they said, how they said it, and the platform used. Rules automatically assign tickets to the right agent or department (e.g., refunds to accounts, damaged items to operations). Sentiment analysis proactively identifies angry tones or urgent messages."
+          whyItMatters={[
+            "Speeds up response times.",
+            "Prioritizes tasks based on urgency.",
+            "Creates a smarter, AI-augmented support desk."
+          ]}
+          notesContent={() => (
+            <>
+              <h4 className="text-md font-semibold text-gray-700 mb-2">Customer's Current CRM/Customer 360 Tool:</h4>
+              <div className="space-y-2 mb-4">
+                {Object.keys(notes.layer2.crm).map(tool => (
+                  <div key={tool} className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id={`crm-${tool}`}
+                      checked={notes.layer2.crm[tool]}
+                      onChange={(e) => handleNotesChange('layer2', 'crm', tool, e.target.checked)}
+                      className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                    />
+                    <label htmlFor={`crm-${tool}`} className="ml-2 text-sm text-gray-700">{tool}</label>
+                  </div>
+                ))}
+              </div>
+              {notes.layer2.crm['Other'] && (
+                <div>
+                  <label htmlFor="other-crm-specify" className="block text-sm font-medium text-gray-700">Specify:</label>
+                  <input
+                    type="text"
+                    id="other-crm-specify"
+                    value={notes.layer2.otherCrmSpecify}
+                    onChange={(e) => handleNotesChange('layer2', 'otherCrmSpecify', null, e.target.value)}
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                  />
+                </div>
+              )}
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Current Routing Method:</h4>
+              <textarea
+                value={notes.layer2.routingMethod}
+                onChange={(e) => handleNotesChange('layer2', 'routingMethod', null, e.target.value)}
+                className="w-full h-16 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'Manual routing based on agent availability.'"
+              ></textarea>
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Current Sentiment Analysis Method:</h4>
+              <textarea
+                value={notes.layer2.sentimentMethod}
+                onChange={(e) => handleNotesChange('layer2', 'sentimentMethod', null, e.target.value)}
+                className="w-full h-16 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'No automated sentiment analysis.'"
+              ></textarea>
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Other Notes:</h4>
+              <textarea
+                value={notes.layer2.otherNotes}
+                onChange={(e) => handleNotesChange('layer2', 'otherNotes', null, e.target.value)}
+                className="w-full h-24 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'Customer expresses challenges with manually prioritizing urgent tickets.'"
+              ></textarea>
+            </>
+          )}
+        />
+
+        {/* Layer 3 */}
+        <Layer
+          layerNumber="3"
+          layerId="layer3"
+          title="Integration Layer"
+          intro="This layer seamlessly connects ThinkOwl with your existing business systems, providing your agents with all the necessary information within the support ticket itself."
+          features={[
+            "Two-Way Sync: Automatically updates order status, refunds, delivery ETAs, and payment status within the ticket.",
+            "Key Integrations: Shopify (orders), Razorpay (payments), Shiprocket (shipping), CRM (customer data), ERP/Inventory/Warehouse systems.",
+            "Agent Single View: Agents can see full order, payment, and delivery information without switching between different tools."
+          ]}
+          impact="Your support team no longer needs to open multiple tabs to check order status, payment success, or shipping delays. Agents get live information directly within the ticket, such as 'Payment Failed,' 'Order Shipped,' or 'Customer Cancelled'."
+          whyItMatters={[
+            "Faster resolution leads to happier customers.",
+            "Reduced back-and-forth communication results in fewer escalations.",
+            "Reduces average handle time by up to 50%."
+          ]}
+          notesContent={() => (
+            <>
+              <h4 className="text-md font-semibold text-gray-700 mb-2">Customer's Current Systems:</h4>
+              <div className="mb-4">
+                <h5 className="font-medium text-gray-600 mb-1">Order Management System (OMS):</h5>
+                <div className="space-y-2">
+                  {Object.keys(notes.layer3.oms).map(system => (
+                    <div key={system} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        id={`oms-${system}`}
+                        checked={notes.layer3.oms[system]}
+                        onChange={(e) => handleNotesChange('layer3', 'oms', system, e.target.checked)}
+                        className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                      />
+                      <label htmlFor={`oms-${system}`} className="ml-2 text-sm text-gray-700">{system}</label>
+                    </div>
+                  ))}
+                  {notes.layer3.oms['Other'] && (
+                    <input
+                      type="text"
+                      value={notes.layer3.omsSpecify}
+                      onChange={(e) => handleNotesChange('layer3', 'omsSpecify', null, e.target.value)}
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                      placeholder="Specify OMS"
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="mb-4">
+                <h5 className="font-medium text-gray-600 mb-1">Payment Gateway:</h5>
+                <div className="space-y-2">
+                  {Object.keys(notes.layer3.paymentGateway).map(system => (
+                    <div key={system} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        id={`payment-${system}`}
+                        checked={notes.layer3.paymentGateway[system]}
+                        onChange={(e) => handleNotesChange('layer3', 'paymentGateway', system, e.target.checked)}
+                        className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                      />
+                      <label htmlFor={`payment-${system}`} className="ml-2 text-sm text-gray-700">{system}</label>
+                    </div>
+                  ))}
+                  {notes.layer3.paymentGateway['Other'] && (
+                    <input
+                      type="text"
+                      value={notes.layer3.paymentGatewaySpecify}
+                      onChange={(e) => handleNotesChange('layer3', 'paymentGatewaySpecify', null, e.target.value)}
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                      placeholder="Specify Payment Gateway"
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="mb-4">
+                <h5 className="font-medium text-gray-600 mb-1">Logistics/Shipping Provider:</h5>
+                <div className="space-y-2">
+                  {Object.keys(notes.layer3.shippingProvider).map(system => (
+                    <div key={system} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        id={`shipping-${system}`}
+                        checked={notes.layer3.shippingProvider[system]}
+                        onChange={(e) => handleNotesChange('layer3', 'shippingProvider', system, e.target.checked)}
+                        className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                      />
+                      <label htmlFor={`shipping-${system}`} className="ml-2 text-sm text-gray-700">{system}</label>
+                    </div>
+                  ))}
+                  {notes.layer3.shippingProvider['Other'] && (
+                    <input
+                      type="text"
+                      value={notes.layer3.shippingProviderSpecify}
+                      onChange={(e) => handleNotesChange('layer3', 'shippingProviderSpecify', null, e.target.value)}
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                      placeholder="Specify Shipping Provider"
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="mb-4">
+                <h5 className="font-medium text-gray-600 mb-1">Return/Refund Management Tool:</h5>
+                <div className="space-y-2">
+                  {Object.keys(notes.layer3.returnTool).map(system => (
+                    <div key={system} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        id={`return-${system}`}
+                        checked={notes.layer3.returnTool[system]}
+                        onChange={(e) => handleNotesChange('layer3', 'returnTool', system, e.target.checked)}
+                        className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                      />
+                      <label htmlFor={`return-${system}`} className="ml-2 text-sm text-gray-700">{system}</label>
+                    </div>
+                  ))}
+                  {notes.layer3.returnTool['Other'] && (
+                    <input
+                      type="text"
+                      value={notes.layer3.returnToolSpecify}
+                      onChange={(e) => handleNotesChange('layer3', 'returnToolSpecify', null, e.target.value)}
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                      placeholder="Specify Return Tool"
+                    />
+                  )}
+                </div>
+              </div>
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Other Notes:</h4>
+              <textarea
+                value={notes.layer3.otherNotes}
+                onChange={(e) => handleNotesChange('layer3', 'otherNotes', null, e.target.value)}
+                className="w-full h-24 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'Customer faces delays due to manual tracking of order statuses across multiple platforms.'"
+              ></textarea>
+            </>
+          )}
+        />
+
+        {/* Layer 4 */}
+        <Layer
+          layerNumber="4"
+          layerId="layer4"
+          title="Action Layer (Automation + Analytics)"
+          intro="The Action Layer empowers your business with automation, AI, and real-time analytics to drive proactive customer experience and operational efficiency."
+          features={[
+            "AI Chatbots: Automatically resolve FAQs related to refunds, order status, and returns.",
+            "Workflow Automation: Handles SLA escalations, internal notifications, and follow-ups.",
+            "Human + AI Collaboration: Agents intervene only when necessary, optimizing resource allocation.",
+            "Compliance: Ensures adherence to SOPs and enables auto-audits.",
+            "Real-Time Dashboards: Track CSAT, agent performance, SLAs, ticket load, customer sentiment trends, and provide feedback loops to operations and product teams."
+          ]}
+          impact="You set SOPs and SLAs once, and ThinkOwl ensures they are followed 24/7. AI chatbots can manage FAQs, returns, and refund statuses without human intervention. Dashboards offer immediate insights into customer sentiment, allowing you to address issues proactively."
+          whyItMatters={[
+            "Shifts your CX from reactive to proactive.",
+            "Provides real-time insights for CX Heads and Operations, eliminating 'flying blind' scenarios.",
+            "Drives customer excellence through real-time coordination across support, operations, and product teams."
+          ]}
+          notesContent={() => (
+            <>
+              <h4 className="text-md font-semibold text-gray-700 mb-2">Customer's Current Automation Tools:</h4>
+              <div className="space-y-2 mb-4">
+                {Object.keys(notes.layer4.automation).map(tool => (
+                  <div key={tool} className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id={`automation-${tool}`}
+                      checked={notes.layer4.automation[tool]}
+                      onChange={(e) => handleNotesChange('layer4', 'automation', tool, e.target.checked)}
+                      className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                    />
+                    <label htmlFor={`automation-${tool}`} className="ml-2 text-sm text-gray-700">{tool}</label>
+                  </div>
+                ))}
+                {(notes.layer4.automation['AI Chatbot'] || notes.layer4.automation['Workflow Automation']) && (
+                  <div className="mt-2 space-y-2">
+                    {notes.layer4.automation['AI Chatbot'] && (
+                      <div>
+                        <label htmlFor="chatbot-specify" className="block text-sm font-medium text-gray-700">Specify AI Chatbot:</label>
+                        <input
+                          type="text"
+                          id="chatbot-specify"
+                          value={notes.layer4.automationSpecify['AI Chatbot']}
+                          onChange={(e) => {
+                              const newSpecify = { ...notes.layer4.automationSpecify, 'AI Chatbot': e.target.value };
+                              handleNotesChange('layer4', 'automationSpecify', null, newSpecify);
+                          }}
+                          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                        />
+                      </div>
+                    )}
+                    {notes.layer4.automation['Workflow Automation'] && (
+                      <div>
+                        <label htmlFor="workflow-specify" className="block text-sm font-medium text-gray-700">Specify Workflow Automation:</label>
+                        <input
+                          type="text"
+                          id="workflow-specify"
+                          value={notes.layer4.automationSpecify['Workflow Automation']}
+                          onChange={(e) => {
+                            const newSpecify = { ...notes.layer4.automationSpecify, 'Workflow Automation': e.target.value };
+                            handleNotesChange('layer4', 'automationSpecify', null, newSpecify);
+                          }}
+                          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Current Analytics/Reporting Tools:</h4>
+              <div className="space-y-2 mb-4">
+                {Object.keys(notes.layer4.analytics).map(tool => (
+                  <div key={tool} className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id={`analytics-${tool}`}
+                      checked={notes.layer4.analytics[tool]}
+                      onChange={(e) => handleNotesChange('layer4', 'analytics', tool, e.target.checked)}
+                      className="form-checkbox h-4 w-4 text-indigo-600 rounded-md"
+                    />
+                    <label htmlFor={`analytics-${tool}`} className="ml-2 text-sm text-gray-700">{tool}</label>
+                  </div>
+                ))}
+                {notes.layer4.analytics['Other'] && (
+                  <input
+                    type="text"
+                    value={notes.layer4.analyticsSpecify}
+                    onChange={(e) => handleNotesChange('layer4', 'analyticsSpecify', null, e.target.value)}
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                    placeholder="Specify Analytics/Reporting Tool"
+                  />
+                )}
+              </div>
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">SLA Management:</h4>
+              <textarea
+                value={notes.layer4.slaManagement}
+                onChange={(e) => handleNotesChange('layer4', 'slaManagement', null, e.target.value)}
+                className="w-full h-16 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'Manual tracking of SLAs, often missed.'"
+              ></textarea>
+              <h4 className="text-md font-semibold text-gray-700 mb-2 mt-4">Other Notes:</h4>
+              <textarea
+                value={notes.layer4.otherNotes}
+                onChange={(e) => handleNotesChange('layer4', 'otherNotes', null, e.target.value)}
+                className="w-full h-24 p-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 resize-none"
+                placeholder="e.g., 'Customer struggles with understanding real-time customer sentiment and proactively addressing trends.'"
+              ></textarea>
+            </>
+          )}
+        />
+
+        {/* The Big Picture and Conclusion */}
+        <div className="bg-white p-8 md:p-12 rounded-lg shadow-xl border border-gray-200 text-center">
+          <h2 className="text-3xl font-bold text-indigo-700 mb-6">The Big Picture & Conclusion</h2>
+          <div className="max-w-4xl mx-auto space-y-6">
+            <p className="text-lg text-gray-700 leading-relaxed">
+              When ThinkOwl is implemented in your retail setup, it brings about a complete transformation:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-left text-gray-600">
+              <li className="pl-4">Your customers feel heard and responded to instantly.</li>
+              <li className="pl-4">Your agents work smarter, not harder.</li>
+              <li className="pl-4">Your managers get real-time insights, not stale reports.</li>
+              <li className="pl-4">Your backend (order, shipping, payments) and frontend (support, marketing, CRM) finally communicate seamlessly.</li>
+            </ul>
+            <p className="text-lg text-gray-700 leading-relaxed mt-6">
+              ThinkOwl acts as a smart assistant for your support desk – always-on, always-learning, and always striving for customer delight.
+            </p>
+            <p className="text-lg text-gray-700 font-semibold mt-8">
+              Thank you for your time. Let's discuss how ThinkOwl can be specifically tailored to your business needs and help you achieve customer experience excellence.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default App;
